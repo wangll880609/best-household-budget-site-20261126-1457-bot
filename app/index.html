@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth Ledger — the household budget site</title>
+<meta name="description" content="Hearth Ledger is one household's working budget: November's income and spending, budgets by category, bills, savings goals, reports and a planner — all on this page, all offline.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f5d50'/%3E%3Cpath d='M16 7 L26 16 H22 V25 H10 V16 H6 Z' fill='%23faf6ee'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="brand">
+  <div class="brand-inner">
+    <a class="brand-mark" href="#/">⌂ Hearth Ledger</a>
+    <p class="brand-tag">One household's money, in plain sight.</p>
+    <p class="brand-house">The Alvarez Household · November 2026 · Mara, Jon, Lena (9) &amp; Theo (6)</p>
+  </div>
+</header>
+<div id="app" class="app-shell">
+  <noscript><main><h1>Hearth Ledger needs JavaScript</h1>
+  <p>The budget is computed in your browser from the household's own numbers, so this page needs JavaScript turned on. Nothing is sent anywhere.</p></main></noscript>
+</div>
+<footer class="site-foot">
+  <p>Hearth Ledger is a working demo household budget. Figures are the Alvarez household's
+  sample November 2026 books; add a transaction and every page updates. Your entries stay in
+  this browser — nothing is uploaded, and there is no account, no sign-up and no tracking.</p>
+  <p><button id="reset-data" type="button">Reset to the sample month</button></p>
+</footer>
+<script type="module" src="./main.js"></script>
+<script>
+  // The reset button lives outside the app shell so it survives re-renders.
+  document.getElementById('reset-data').addEventListener('click', function () {
+    try { window.localStorage.removeItem('hearth-ledger-v1'); } catch (e) {}
+    window.location.hash = '#/';
+    window.location.reload();
+  });
+</script>
+</body>
+</html>
